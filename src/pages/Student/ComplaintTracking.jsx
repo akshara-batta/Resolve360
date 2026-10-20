@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import { Link } from "react-router-dom";
+import StudentLayout from "../../layouts/StudentLayout";
 import "../../styles/complaint-tracking.css";
 
 function ComplaintTracking() {
@@ -22,52 +22,7 @@ function ComplaintTracking() {
 
 
     return (
-        <div className="student-dashboard">
-
-            {/* Sidebar */}
-            <aside className="student-sidebar">
-
-                <div className="student-brand">
-                    <h2>RESOLVE<span>360</span></h2>
-                    <p>STUDENT PORTAL</p>
-                </div>
-
-                <nav className="student-nav">
-
-                    <Link
-                        to="/student/dashboard"
-                        className="nav-item"
-                    >
-                        Dashboard
-                    </Link>
-
-                    <Link
-                        to="/student/submit"
-                        className="nav-item"
-                    >
-                        Submit New Complaint
-                    </Link>
-
-                    <Link
-                        to="/student/tracking"
-                        className="nav-item active"
-                    >
-                        Complaint Tracking
-                    </Link>
-
-                </nav>
-
-                <div className="sidebar-bottom">
-                    <button className="logout-btn">
-                        Logout
-                    </button>
-                </div>
-
-            </aside>
-
-
-            {/* Main Content */}
-            <main className="student-main">
+        <StudentLayout>
 
                 <header className="student-header">
 
@@ -205,9 +160,7 @@ function ComplaintTracking() {
 
 </section>
 
-            </main>
-
-        </div>
+</StudentLayout>
     );
 }
 

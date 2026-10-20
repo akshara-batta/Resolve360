@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import StudentLayout from "../../layouts/StudentLayout";
 import "../../styles/submit-complaint.css";
 
 function SubmitComplaint() {
@@ -105,52 +106,7 @@ alert("Complaint submitted successfully!");
 }
 
     return (
-        <div className="student-dashboard">
-
-            {/* Sidebar */}
-            <aside className="student-sidebar">
-
-                <div className="student-brand">
-                    <h2>RESOLVE<span>360</span></h2>
-                    <p>STUDENT PORTAL</p>
-                </div>
-
-                <nav className="student-nav">
-
-                    <Link
-                        to="/student/dashboard"
-                        className="nav-item"
-                    >
-                        Dashboard
-                    </Link>
-
-                    <Link
-                        to="/student/submit"
-                        className="nav-item active"
-                    >
-                        Submit New Complaint
-                    </Link>
-
-                    <Link
-                        to="/student/tracking"
-                        className="nav-item"
-                    >
-                        Complaint Tracking
-                    </Link>
-
-                </nav>
-
-                <div className="sidebar-bottom">
-                    <button className="logout-btn">
-                        Logout
-                    </button>
-                </div>
-
-            </aside>
-
-
-            {/* Main Content */}
-            <main className="student-main">
+        <StudentLayout>
 
                 <header className="student-header">
 
@@ -337,9 +293,7 @@ alert("Complaint submitted successfully!");
 
                 </section>
 
-            </main>
-
-        </div>
+        </StudentLayout>
     );
 }
 

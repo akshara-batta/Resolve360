@@ -1,16 +1,10 @@
 import{useEffect, useState} from "react";
-import { Link, useNavigate } from "react-router-dom";
-import "../../styles/student-dashboard.css";
+import { Link } from "react-router-dom";
+import StudentLayout from "../../layouts/StudentLayout";
 
 function StudentDashboard() {
 
     const [complaints, setComplaints] = useState([]);
-    const navigate = useNavigate();
-
-    function handleLogout(){
-        localStorage.removeItem("isLoggedIn");
-        navigate("/login");
-    }
 
     useEffect(() => {
     const savedComplaints =
@@ -22,54 +16,7 @@ function StudentDashboard() {
 
 return (
 
-    <div className="student-dashboard">
-
-        {/* SIDEBAR */}
-
-        <aside className="student-sidebar">
-
-            <div className="student-brand">
-
-                <h2>
-                    RESOLVE<span>360</span>
-                </h2>
-
-                <p>
-                    STUDENT PORTAL
-                </p>
-
-            </div>
-
-            <nav className="student-nav">
-
-                <Link to="/student/dashboard" className="nav-item active">
-                    Dashboard
-                </Link>
-
-                <Link to="/student/submit" className="nav-item">
-                    Submit New Complaint
-                </Link>
-
-                <Link to="/student/tracking" className="nav-item">
-                    Complaint Tracking
-                </Link>
-
-            </nav>
-
-            <div className="sidebar-bottom">
-
-                <button className="logout-btn" onClick={handleLogout}>
-                    Logout
-                </button>
-
-            </div>
-
-        </aside>
-
-
-        {/* MAIN CONTENT */}
-
-        <main className="student-main">
+    <StudentLayout>
 
             <header className="student-header">
 
@@ -280,9 +227,7 @@ return (
 
             </section>
 
-        </main>
-
-    </div>
+</StudentLayout>
 
 );
 
