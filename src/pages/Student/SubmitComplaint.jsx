@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import StudentLayout from "../../layouts/StudentLayout";
 import "../../styles/submit-complaint.css";
+import { createContext } from "react";
+import ComplaintContext from "../../context/ComplaintContext";
 
 function SubmitComplaint() {
 
@@ -9,6 +11,7 @@ function SubmitComplaint() {
     const [issue, setIssue] = useState("");
     const [location, setLocation] = useState("");
     const [description, setDescription] = useState("");
+    const {setComplaints} = useContext(ComplaintContext);
 
     const complaintTypes = {
         Electricity: [
@@ -101,6 +104,8 @@ localStorage.setItem(
     "complaints",
     JSON.stringify(existingComplaints)
 );
+
+setComplaints(existingComplaints);
 
 alert("Complaint submitted successfully!");
 }

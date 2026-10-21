@@ -6,10 +6,15 @@ import StudentDashboard from "./pages/Student/StudentDashboard";
 import SubmitComplaint from "./pages/Student/SubmitComplaint";
 import ComplaintTracking from "./pages/Student/ComplaintTracking";
 import StudentProfile from "./pages/Student/StudentProfile";
+import {ComplaintProvider} from "./context/ComplaintContext";
 
 function App() {
 
+    console.log("App is rendering!");
+
     return (
+
+        <ComplaintProvider>
 
         <BrowserRouter>
 
@@ -32,6 +37,8 @@ function App() {
             </Routes>
 
         </BrowserRouter>
+
+        </ComplaintProvider>
 
     );
 

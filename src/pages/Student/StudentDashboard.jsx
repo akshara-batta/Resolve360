@@ -1,18 +1,11 @@
-import{useEffect, useState} from "react";
+import{useContext} from "react";
 import { Link } from "react-router-dom";
 import StudentLayout from "../../layouts/StudentLayout";
+import ComplaintContext from "../../context/ComplaintContext";
 
 function StudentDashboard() {
 
-    const [complaints, setComplaints] = useState([]);
-
-    useEffect(() => {
-    const savedComplaints =
-        JSON.parse(localStorage.getItem("complaints")) || [];
-
-    setComplaints(savedComplaints);
-    }, []);
-
+    const {complaints, setComplaints} = useContext(ComplaintContext);
 
 return (
 
@@ -221,8 +214,6 @@ return (
         ))
 )}
 
-                    
-
                 </div>
 
             </section>
@@ -230,7 +221,6 @@ return (
 </StudentLayout>
 
 );
-
 
 }
 

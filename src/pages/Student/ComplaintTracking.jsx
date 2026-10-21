@@ -1,17 +1,11 @@
-import {useEffect, useState} from "react";
+import {useContext, useEffect, useState} from "react";
 import StudentLayout from "../../layouts/StudentLayout";
 import "../../styles/complaint-tracking.css";
+import ComplaintContext from "../../context/ComplaintContext";
 
 function ComplaintTracking() {
-    const [complaints, setComplaints] = useState([]);
+    const {complaints} = useContext(ComplaintContext);
     const [filter, setFilter] = useState("All");
-
-    useEffect(() => {
-    const savedComplaints =
-        JSON.parse(localStorage.getItem("complaints")) || [];
-
-    setComplaints(savedComplaints);
-    }, []);
 
     const filteredComplaints =
     filter === "All"
