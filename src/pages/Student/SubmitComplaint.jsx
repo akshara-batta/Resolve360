@@ -85,6 +85,10 @@ function SubmitComplaint() {
         return;
     }
 
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
     const complaint = {
         id: "RC-" + Date.now(),
         category: category,
@@ -92,10 +96,11 @@ function SubmitComplaint() {
         location: location,
         description: description,
         status: "Pending",
-        date: new Date().toLocaleDateString()
+        date: new Date().toLocaleDateString(),
+        studentId: currentUser.id
     };
 
-const existingComplaints =
+    const existingComplaints =
     JSON.parse(localStorage.getItem("complaints")) || [];
 
 existingComplaints.push(complaint);

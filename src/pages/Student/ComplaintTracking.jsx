@@ -5,14 +5,23 @@ import ComplaintContext from "../../context/ComplaintContext";
 
 function ComplaintTracking() {
     const {complaints} = useContext(ComplaintContext);
+
+    const currentUser = JSON.parse(
+    localStorage.getItem("currentUser")
+    );
+
+    const studentComplaints = complaints.filter(
+    (complaint) => complaint.studentId === currentUser.id
+    );
+
     const [filter, setFilter] = useState("All");
     const [currentPage, setCurrentPage] = useState(1);
     const complaintsPerPage = 10;
 
     const filteredComplaints =
     filter === "All"
-        ? complaints
-        : complaints.filter(
+        ? studentComplaints
+        : studentComplaints.filter(
             (complaint) => complaint.status === filter
         );
 
@@ -23,8 +32,7 @@ function ComplaintTracking() {
 
     const currentComplaints = filteredComplaints.slice(startIndex, lastIndex);
 
-
-
+    useEffect(() => {setCurrentPage(1);}, [filter]);
 
     return (
         <StudentLayout>
@@ -69,7 +77,7 @@ function ComplaintTracking() {
 
                     <div className="tracking-count">
                         <h2>Your Complaints</h2>
-                        <p>{complaints.length} complaints submitted</p>
+                        <p>{studentComplaints.length} complaints submitted</p>
                     </div>
 
                     <select className="status-filter" 

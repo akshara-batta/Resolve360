@@ -8,23 +8,20 @@ function Login() {
 
     function handleLogin() {
 
-    const savedUser = JSON.parse(
-        localStorage.getItem("registeredUser")
+    const savedUsers =
+    JSON.parse(localStorage.getItem("registeredUsers")) || [];
+
+    const matchedUser = savedUsers.find(
+        (user) => user.email === email && user.password === password
     );
 
-    if (!savedUser) {
-        alert("No account found. Please register first.");
-        return;
-    }
-
-    if (
-        email === savedUser.email &&
-        password === savedUser.password
-    ) {
+    if (matchedUser) {
+        localStorage.setItem("currentUser", JSON.stringify(matchedUser));
         localStorage.setItem("isLoggedIn", "true");
         navigate("/student/dashboard");
-    } else {
-        alert("Invalid email or password.");
+    } 
+    else {
+    alert("Invalid email or password.");
     }
 }
 

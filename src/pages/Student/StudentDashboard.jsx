@@ -5,7 +5,15 @@ import ComplaintContext from "../../context/ComplaintContext";
 
 function StudentDashboard() {
 
-    const {complaints, setComplaints} = useContext(ComplaintContext);
+    const {complaints} = useContext(ComplaintContext);
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+    const studentComplaints = complaints.filter(
+        (complaint) => complaint.studentId === currentUser.id
+    );
 
 return (
 
@@ -30,12 +38,12 @@ return (
                 <Link to = "/student/profile" className="student-profile">
 
                     <div className="profile-circle">
-                        A
+                        {currentUser.fullName?.charAt(0).toUpperCase()}
                     </div>
 
                     <div>
                         <p className="profile-name">
-                            Akshara
+                            {currentUser.fullName}
                         </p>
 
                         <p className="profile-role">
@@ -59,7 +67,7 @@ return (
                     </p>
 
                     <h2>
-                        {complaints.length}
+                        {studentComplaints.length}
                     </h2>
 
                 </div>
@@ -71,7 +79,7 @@ return (
                     </p>
 
                     <h2>
-                        {complaints.filter( (complaint) => complaint.status === "Pending" ).length}
+                        {studentComplaints.filter( (complaint) => complaint.status === "Pending" ).length}
                     </h2>
 
                 </div>
@@ -83,7 +91,7 @@ return (
                     </p>
 
                     <h2>
-                        {complaints.filter( (complaint) => complaint.status === "In Progress" ).length}
+                        {studentComplaints.filter( (complaint) => complaint.status === "In Progress" ).length}
                     </h2>
 
                 </div>
@@ -95,7 +103,7 @@ return (
                     </p>
 
                     <h2>
-                        {complaints.filter( (complaint) => complaint.status === "Resolved" ).length}
+                        {studentComplaints.filter( (complaint) => complaint.status === "Resolved" ).length}
                     </h2>
 
                 </div>
@@ -179,12 +187,12 @@ return (
 
                 <div className="complaints-card">
 
-                    {complaints.length === 0 ? (
+                    {studentComplaints.length === 0 ? (
                         <p className="empty-message">
                             No complaints submitted yet.
                         </p>
                     ) : (
-                complaints.slice(-3).reverse()
+                studentComplaints.slice(-3).reverse()
             .map((complaint) => (
             <div className="complaint-row" key={complaint.id}>
 

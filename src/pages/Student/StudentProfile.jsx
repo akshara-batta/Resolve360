@@ -3,7 +3,7 @@ import "../../styles/student-profile.css";
 function StudentProfile() {
 
     const savedUser = JSON.parse(
-        localStorage.getItem("registeredUser")
+        localStorage.getItem("currentUser")
     )
 
     if(!savedUser){
@@ -25,11 +25,11 @@ function StudentProfile() {
             <div className="profile-card">
 
                 <div className="profile-page-circle">
-                    A
+                    {savedUser.fullName?.charAt(0).toUpperCase()}
                 </div>
 
                 <h2>
-                    Akshara
+                    {savedUser.fullName}
                 </h2>
 
                 <p>

@@ -27,20 +27,25 @@ function Register() {
         return;
     }
 
+    const existingUsers =
+    JSON.parse(localStorage.getItem("registeredUsers")) || [];
+
         const user = {
         email: email,
         password: password,
         fullName : fullName,
         gender: gender,
-        username: username
+        username: username,
+        id: "ST-"+ Date.now()
 
     };
 
-    localStorage.setItem(
-        "registeredUser",
-        JSON.stringify(user)
-    );
+    existingUsers.push(user);
 
+    localStorage.setItem(
+        "registeredUsers",
+        JSON.stringify(existingUsers)
+    );
 
     alert("Account created successfully! Please login.");
     navigate("/login");
