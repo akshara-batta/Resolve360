@@ -6,6 +6,8 @@ import ComplaintContext from "../../context/ComplaintContext";
 function ComplaintTracking() {
     const {complaints} = useContext(ComplaintContext);
     const [filter, setFilter] = useState("All");
+    const [currentPage, setCurrentPage] = useState(1);
+    const complaintsPerPage = 10;
 
     const filteredComplaints =
     filter === "All"
@@ -13,6 +15,15 @@ function ComplaintTracking() {
         : complaints.filter(
             (complaint) => complaint.status === filter
         );
+
+    const totalPages = Math.ceil(filteredComplaints.length/complaintsPerPage);
+
+    const startIndex = (currentPage - 1)*complaintsPerPage;
+    const lastIndex = startIndex + complaintsPerPage;
+
+    const currentComplaints = filteredComplaints.slice(startIndex, lastIndex);
+
+
 
 
     return (
@@ -77,7 +88,7 @@ function ComplaintTracking() {
                 {/* Complaints */}
                 <section className="tracking-list">
 
-    {filteredComplaints.map((complaint) => (
+    {currentComplaints.map((complaint) => (
 
         <div className="tracking-card" key={complaint.id}>
 
@@ -152,6 +163,25 @@ function ComplaintTracking() {
 
     ))}
 
+</section>
+
+<section className="pagination">
+
+    <button
+        onClick={()=>setCurrentPage(currentPage-1)}
+        disabled={currentPage === 1}
+        >
+            Previous
+        </button>
+
+        <span> Page {currentPage} of {totalPages} </span>
+
+    <button
+        onClick={()=>setCurrentPage(currentPage+1)}
+        disabled = {currentPage === totalPages}
+        >
+            Next
+        </button>
 </section>
 
 </StudentLayout>
