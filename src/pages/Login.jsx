@@ -3,6 +3,7 @@ import "../styles/login.css";
 import logo from "../assets/logo.png";
 import { useNavigate } from "react-router-dom";
 import {useState} from "react";
+import Toast from "../components/Toast";
 
 function Login() {
 
@@ -21,17 +22,29 @@ function Login() {
         navigate("/student/dashboard");
     } 
     else {
-    alert("Invalid email or password.");
+    setToast({
+    message: "Invalid email or password.",
+    type: "error"
+    });
     }
 }
 
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+        const[toast, setToast] = useState(null);
 
     return (
 
         <div className="login-page">
+
+            {toast && (
+                <Toast
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast(null)}
+    />
+)}
 
             <div className="brand-header">
 

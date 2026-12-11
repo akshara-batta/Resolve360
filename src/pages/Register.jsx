@@ -2,6 +2,7 @@ import { Link, useNavigate} from "react-router-dom";
 import "../styles/register.css";
 import logo from "../assets/logo.png";
 import {useState} from "react";
+import Toast from "../components/Toast";
 
 function Register() {
 
@@ -11,24 +12,43 @@ function Register() {
         const [gender, setGender] = useState("");
         const [fullName, setFullName] = useState("");
         const [username, setUsername] = useState("");
+        const [toast, setToast] = useState(null);
 
         const navigate = useNavigate();
 
         function handleContinue() {
 
             if(email===""|| password===""){
-                alert("Please enter your email and password.");
+                setToast({
+                    message: "Please enter your email and password.",
+                    type: "error"
+                });
                 return;
             }
 
 
             if(password!==confirmPassword){
-        alert("Passwords do not match!");
-        return;
+                setToast({
+                    message: "Please enter your email and password.",
+                    type: "error"
+                });
+            return;
     }
 
     const existingUsers =
     JSON.parse(localStorage.getItem("registeredUsers")) || [];
+
+    const userExists = existingUsers.some(
+    (user) => user.email === email
+    );
+
+    if (userExists) {
+        setToast({
+            message: "An account with this email already exists.",
+            type: "error"
+    });
+    return;
+    }
 
         const user = {
         email: email,
@@ -47,14 +67,27 @@ function Register() {
         JSON.stringify(existingUsers)
     );
 
-    alert("Account created successfully! Please login.");
+    setToast({
+    message: "Account created successfully! Please login.",
+    type: "success"
+    });
+    setTimeout(() => {
     navigate("/login");
+    }, 1500);
 }
     
 
     return (
 
         <div className="register-page">
+
+            {toast && (
+    <Toast
+        message={toast.message}
+        type={toast.type}
+        onClose={() => setToast(null)}
+    />
+    )}
 
             <img
                 src={logo}

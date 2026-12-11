@@ -2,8 +2,8 @@ import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import StudentLayout from "../../layouts/StudentLayout";
 import "../../styles/submit-complaint.css";
-import { createContext } from "react";
 import ComplaintContext from "../../context/ComplaintContext";
+import Toast from "../../components/Toast";
 
 function SubmitComplaint() {
 
@@ -12,6 +12,7 @@ function SubmitComplaint() {
     const [location, setLocation] = useState("");
     const [description, setDescription] = useState("");
     const {setComplaints} = useContext(ComplaintContext);
+    const [toast, setToast] = useState(null);
 
     const complaintTypes = {
         Electricity: [
@@ -66,22 +67,34 @@ function SubmitComplaint() {
     function handleSubmit() {
 
     if (!category) {
-        alert("Please select a category.");
+        setToast({
+            message: "Please select a category!",
+            type: "error"
+        });
         return;
     }
 
     if (!issue) {
-        alert("Please select a specific issue.");
+        setToast({
+            message: "Please select a specific issue!",
+            type: "error"
+        });
         return;
     }
 
     if (!location.trim()) {
-        alert("Please enter the location.");
+        setToast({
+            message: "Please enter the location!",
+            type: "error"
+        });
         return;
     }
 
     if (!description.trim()) {
-        alert("Please describe the issue.");
+        setToast({
+            message: "Please describe the issue.",
+            type: "error"
+        });
         return;
     }
 
@@ -112,11 +125,22 @@ localStorage.setItem(
 
 setComplaints(existingComplaints);
 
-alert("Complaint submitted successfully!");
+setToast({
+    message: "Complaint submitted successfully!",
+    type: "success"
+});
 }
 
     return (
         <StudentLayout>
+
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
 
                 <header className="student-header">
 
